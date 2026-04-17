@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mapa da Mídia Pública Mundial 2.0</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <h1>🌐 Mapa da Mídia Pública Mundial 2.0</h1>
+
+    <div class="painel-controles">
+      <label for="categoriaMapa">Categoria:</label>
+<select id="categoriaMapa" onchange="atualizarMapa(this.value)">
+  <option value="todos">🌍 Todos</option>
+  <option value="imprensa">📰 Veículos de imprensa</option>
+  <option value="banco-de-imagens">📸 Bancos públicos de imagens</option>
+</select>
+
+      <label class="switch">
+        <input type="checkbox" id="modoEscuro">
+        <span class="slider"></span>
+      </label>
+      <span class="tema-label">🌙</span>
+    </div>
+  </header>
+
+  <section id="form">
+    <input type="text" id="nome" placeholder="Nome do veículo ou banco">
+    <input type="text" id="site" placeholder="URL (ex: https://site.com)">
+    <input type="text" id="cidade" placeholder="Cidade (pode digitar só o nome)">
+    <select id="tipo">
+      <option value="imprensa">📰 Veículo de imprensa</option>
+      <option value="banco-de-imagens">📸 Banco de imagens</option>
+    </select>
+    <button id="add">Adicionar</button>
+    <button id="mostrarTodos">Mostrar todos</button>
+    <button id="export">Exportar (.json)</button>
+    <input type="file" id="import" accept=".json" hidden>
+    <button id="importBtn">Importar (.json)</button>
+    <button id="limpar">Apagar tudo</button>
+  </section>
+
+  <section id="busca">
+    <input type="text" id="pesquisa" placeholder="🔍 Buscar por nome, cidade ou país...">
+    <div id="resultados"></div>
+  </section>
+
+  <!-- Modal de escolha de localização -->
+  <div id="geoPicker" class="hidden">
+    <div class="geoOverlay"></div>
+    <div class="geoCard">
+      <div class="geoHeader">
+        <strong>Escolha o local correto</strong>
+        <button id="fecharPicker">✖</button>
+      </div>
+      <div id="geoLista"></div>
+      <div class="geoFooter">Resultados por OpenStreetMap / Nominatim</div>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
