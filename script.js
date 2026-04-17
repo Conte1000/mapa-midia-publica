@@ -36,10 +36,24 @@ const icones = {
 
 // 📦 Carrega dados salvos ou inicializa base
 window.addEventListener('DOMContentLoaded', () => {
-  const salvo = localStorage.getItem('veiculosMidia');
-  veiculos = salvo ? JSON.parse(salvo) : dadosIniciais();
-  salvar();
-  atualizarMapa();
+  fetch('https://opensheet.elk.sh/1BmUxF8V7qJoxU-D_Pa_7XyJou7TxpjBiTRe__Hc1U6Q/Sheet1')
+    .then(res => res.json())
+    .then(data => {
+      veiculos = data.map(v => ({
+        nome: v.nome,
+        site: v.site,
+        cidade: v.cidade,
+        tipo: v.tipo || "imprensa",
+        lat: parseFloat(v.lat),
+        lng: parseFloat(v.lng)
+      }));
+
+      atualizarMapa();
+    })
+    .catch(err => {
+      console.error("Erro ao carregar dados:", err);
+      alert("Erro ao carregar dados da planilha.");
+    });
 });
 
 // 💾 Salvar localmente
